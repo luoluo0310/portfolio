@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>施工图深化作品集 — 张伟峰</title>
+
+  <style>
+    /* ===== 全局重置 ===== */
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+      font-size:16px;line-height:1.7;color:#333;background:#fafafa
+    }
+    a{text-decoration:none;color:inherit}
+    ul{list-style:none}
+    img{max-width:100%;height:auto;display:block}
+
+    /* ===== 通用 ===== */
+    .section{padding:90px 20px}
+    .container{max-width:1100px;margin:0 auto}
+    .section-title{
+      text-align:center;font-size:28px;font-weight:700;color:#1a1a1a;
+      margin-bottom:12px;letter-spacing:2px
+    }
+    .section-subtitle{text-align:center;font-size:15px;color:#999;margin-bottom:55px}
+    .section-line{width:40px;height:3px;background:#c8a063;margin:0 auto 20px}
+
+    /* ===== CTA 按钮 ===== */
+    .btn{
+      display:inline-block;padding:14px 36px;font-size:15px;font-weight:600;
+      border-radius:2px;cursor:pointer;transition:all 0.25s;letter-spacing:1px
+    }
+    .btn-primary{background:#c8a063;color:#fff;border:none}.btn-primary:hover{background:#b38a4c;transform:translateY(-1px);box-shadow:0 4px 18px rgba(200,160,99,0.4)}.btn-dark{background:#1a1a1a;color:#fff;border:none}.btn-dark:hover{background:#333}.btn-pricing{background:transparent;color:#666;border:1px solid #d0d0d0}.btn-pricing:hover{background:#c8a063;color:#fff;border-color:#c8a063;transform:translateY(-1px);box-shadow:0 4px 16px rgba(200,160,99,0.35)}
+    .btn-primary:hover{background:#b38a4c;transform:translateY(-1px);box-shadow:0 4px 16px rgba(200,160,99,0.35)}
+    .btn-outline{background:transparent;color:#c8a063;border:2px solid #c8a063}
+    .btn-outline:hover{background:#c8a063;color:#fff}
+
+    /* ===== 导航 ===== */
+    .navbar{
+      position:fixed;top:0;left:0;width:100%;z-index:1000;
+      background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);
+      border-bottom:1px solid #eee
+    }
+    .navbar .container{display:flex;justify-content:space-between;align-items:center;padding:0 20px;height:62px;max-width:1100px;margin:0 auto}
+    .nav-logo{font-size:18px;font-weight:700;color:#1a1a1a;letter-spacing:2px}
+    .nav-logo span{color:#c8a063}
+    .nav-links{display:flex;gap:32px}
+    .nav-links a{font-size:14px;color:#666;transition:color 0.2s;position:relative}
+    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:#c8a063;transition:width 0.25s}
+    .nav-links a:hover{color:#c8a063}
+    .nav-links a:hover::after{width:100%}
+    .nav-mobile{display:none;font-size:24px;cursor:pointer;background:none;border:none;color:#333}
+
+    /* ===== 英雄区 ===== */
+    .hero{
+      padding:160px 20px 110px;text-align:center;
+      background:linear-gradient(135deg,#1a1a1a 0%,#2d2d2d 40%,#1a1a1a 100%);
+      color:#fff;position:relative;overflow:hidden
+    }
+    .hero::before{
+      content:'';position:absolute;inset:0;opacity:0.04;
+      background-image:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,0.5) 2px,rgba(255,255,255,0.5) 4px),
+                       repeating-linear-gradient(90deg,transparent,transparent 2px,rgba(255,255,255,0.5) 2px,rgba(255,255,255,0.5) 4px)
+    }
+    .hero>*{position:relative;z-index:1}
+    .hero h1{font-size:46px;font-weight:700;margin-bottom:12px;letter-spacing:4px}
+    .hero .role{font-size:19px;color:#c8a063;margin-bottom:6px;font-weight:500}
+    .hero .location{font-size:15px;color:#aaa;margin-bottom:35px}
+    .hero .hero-line{width:50px;height:2px;background:#c8a063;margin:0 auto 35px}
+    .hero .hero-desc{max-width:620px;margin:0 auto 40px;font-size:15px;color:#bbb;line-height:1.9}
+    .hero .btn{margin:0 8px}
+
+    /* ===== 数据条 ===== */
+    .stats-bar{
+      display:flex;justify-content:center;gap:80px;padding:50px 20px;
+      background:#fff;border-bottom:1px solid #eee
+    }
+    .stats-bar .stat{text-align:center}
+    .stats-bar .num{font-size:40px;font-weight:700;color:#1a1a1a}
+    .stats-bar .num span{color:#c8a063}
+    .stats-bar .stat{position:relative}.stats-bar .stat:not(:first-child)::before{content:"|";position:absolute;left:-42px;top:8px;color:#ddd;font-size:20px;font-weight:300}.stats-bar .label{font-size:11px;color:#aaa;margin-top:4px;letter-spacing:2px}
+
+    /* ===== 关于我 ===== */
+    #about{background:#fff}
+    .about-grid{display:grid;grid-template-columns:1fr;gap:30px;align-items:start}
+    .about-avatar{
+      width:200px;height:200px;border-radius:4px;background:#eee;
+      display:flex;align-items:center;justify-content:center;
+      color:#aaa;font-size:14px;text-align:center;line-height:1.7;flex-shrink:0
+    }
+    .about-label{font-size:13px;font-weight:600;color:#c8a063;letter-spacing:3px;margin-bottom:4px;text-transform:uppercase}.about-text p{margin-bottom:10px;font-size:15px;color:#555;line-height:2}
+    .about-text .highlight{color:#c8a063;font-weight:600}
+
+    /* ===== 工作流程 ===== */
+    #process{background:#f5f5f5}
+    .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+    .process-step{
+      text-align:center;padding:35px 20px;background:#fff;
+      border-radius:2px;position:relative
+    }
+    .process-step .step-num{
+      width:44px;height:44px;border-radius:50%;background:#1a1a1a;
+      color:#c8a063;font-size:20px;font-weight:700;line-height:44px;
+      margin:0 auto 18px
+    }
+    .process-step h4{font-size:16px;font-weight:700;color:#1a1a1a;margin-bottom:10px}
+    .process-step p{font-size:13px;color:#777;line-height:1.8}
+    .process-arrow{display:none}
+
+    /* ===== 技能 ===== */
+    #skills{background:#fff}
+    .skills-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+    .skill-tag{
+      display:inline-block;padding:10px 24px;background:#fafafa;
+      border:1px solid #e0e0e0;border-radius:2px;font-size:14px;
+      color:#444;transition:all 0.2s;cursor:default
+    }
+    .skill-tag:hover{border-color:#c8a063;color:#c8a063;background:#fdfaf5}
+
+    /* ===== 作品展示 ===== */
+    #portfolio{background:#f5f5f5}
+    .portfolio-filters{display:flex;gap:12px;justify-content:center;margin-bottom:45px;flex-wrap:wrap}
+    .filter-btn{
+      padding:9px 24px;border:1px solid #d0d0d0;background:#fff;
+      color:#666;font-size:13px;cursor:pointer;border-radius:2px;transition:all 0.25s
+    }
+    .filter-btn.active,.filter-btn:hover{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:28px}
+    .project-card{
+      background:#fff;border:1px solid #eaeaea;border-radius:2px;
+      overflow:hidden;transition:all 0.3s;cursor:pointer
+    }
+    .project-card:hover{box-shadow:0 12px 36px rgba(0,0,0,0.1);transform:translateY(-2px)}
+    .project-img{
+      width:100%;height:260px;background:#e8e8e8;
+      overflow:hidden;position:relative
+    }
+    .project-img img{width:100%;height:100%;object-fit:cover;display:block}
+    .project-img .zoom-hint{
+      position:absolute;bottom:10px;right:12px;
+      background:rgba(0,0,0,0.55);color:#fff;font-size:11px;
+      padding:3px 10px;border-radius:2px;opacity:0;transition:opacity 0.25s
+    }
+    .project-card:hover .zoom-hint{opacity:1}
+    .project-info{padding:16px;flex:1}
+    .project-info h3{font-size:17px;font-weight:700;margin-bottom:8px;color:#1a1a1a}
+    .project-info .cat{
+      display:inline-block;font-size:12px;color:#c8a063;border:1px solid #c8a063;
+      padding:3px 12px;border-radius:2px;margin-bottom:12px
+    }
+    .project-info .desc{font-size:13px;color:#888;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+    /* ===== 图片灯箱 ===== */
+    .lightbox{
+      display:none;position:fixed;inset:0;z-index:2000;
+      background:rgba(0,0,0,0.92);align-items:center;justify-content:center
+    }
+    .lightbox.show{display:flex}
+    .lightbox img{max-width:92vw;max-height:88vh;object-fit:contain;border-radius:2px}
+    .lightbox .close{
+      position:absolute;top:24px;right:32px;font-size:36px;color:#fff;
+      cursor:pointer;background:none;border:none;line-height:1;opacity:0.7;transition:opacity 0.2s
+    }
+    .lightbox .close:hover{opacity:1}
+    .lightbox .caption{position:absolute;bottom:30px;color:#ccc;font-size:14px;text-align:center;width:100%}
+
+    /* ===== 客户评价 ===== */
+    #testimonials{background:#fff}
+    .testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+    .testimonial-card{
+      background:#fafafa;padding:35px 28px;border-radius:2px;
+      border-left:3px solid #c8a063;position:relative
+    }
+    .testimonial-card .quote{
+      font-size:14px;color:#555;line-height:1.9;margin-bottom:18px;font-style:italic
+    }
+    .testimonial-card .author{font-size:13px;color:#999}
+    .testimonial-card .author strong{color:#333;font-weight:600}
+
+    /* ===== CTA 横幅 ===== */
+    .cta-banner{
+      background:linear-gradient(135deg,#1a1a1a,#2d2d2d);color:#fff;
+      text-align:center;padding:70px 20px
+    }
+    .cta-banner h2{font-size:28px;margin-bottom:14px;letter-spacing:1px}
+    .cta-banner p{font-size:15px;color:#bbb;margin-bottom:30px}
+    .cta-banner .btn{margin:0 6px}
+
+    /* ===== 联系方式 ===== */
+    #contact{background:#f5f5f5}
+    .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:800px;margin:0 auto 40px}
+    .contact-item{
+      text-align:center;padding:35px 20px;background:#fff;
+      border:1px solid #eaeaea;border-radius:2px;transition:all 0.25s
+    }
+    .contact-item:hover{border-color:#c8a063;transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.06)}
+    .contact-item .icon{font-size:28px;margin-bottom:14px}
+    .contact-item .label{font-size:12px;color:#aaa;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+    .contact-item .value{font-size:15px;color:#333;word-break:break-all;font-weight:500}
+
+    /* 微信二维码区 */
+    .qr-section{text-align:center;max-width:400px;margin:0 auto}
+    .qr-section .qr-box{
+      display:inline-block;background:#fff;padding:24px;border:1px solid #eaeaea;
+      border-radius:2px
+    }
+    .qr-section .qr-box img{width:180px;height:180px}
+    .qr-section .qr-hint{font-size:13px;color:#999;margin-top:12px}
+
+    /* ===== 页脚 ===== */
+    .footer{
+      background:#1a1a1a;color:#888;padding:50px 20px 30px
+    }
+    .footer-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:40px;
+      max-width:1100px;margin:0 auto 40px
+    }
+    .footer-col h4{color:#fff;font-size:15px;margin-bottom:16px;letter-spacing:1px}
+    .footer-col p,.footer-col a{font-size:13px;color:#888;line-height:2;display:block}
+    .footer-col a:hover{color:#c8a063}
+    .footer-bottom{
+      text-align:center;padding-top:25px;border-top:1px solid #2a2a2a;
+      font-size:12px;color:#666;max-width:1100px;margin:0 auto
+    }
+
+    /* ===== 回到顶部 ===== */
+    .back-to-top{
+      position:fixed;bottom:36px;right:36px;z-index:99;
+      width:46px;height:46px;border-radius:50%;background:#1a1a1a;
+      color:#fff;border:none;cursor:pointer;font-size:18px;
+      opacity:0;pointer-events:none;transition:all 0.3s
+    }
+    .back-to-top.show{opacity:1;pointer-events:auto}
+    .back-to-top:hover{background:#c8a063}
+
+    /* ===== 响应式 ===== */
+    @media(max-width:768px){
+      .section{padding:60px 18px}
+      .section-title{font-size:24px}
+      .hero{padding:130px 18px 80px}
+      .hero h1{font-size:30px}
+      .hero .role{font-size:15px}
+      .hero .btn{display:block;margin:10px auto;max-width:240px}
+
+      .stats-bar{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:35px 18px}
+      .stats-bar .num{font-size:28px}
+
+      .about-grid{grid-template-columns:1fr;gap:30px}
+      
+
+      .process-grid{grid-template-columns:repeat(2,1fr);gap:18px}
+      .testimonials-grid{grid-template-columns:1fr}
+
+      .contact-grid{grid-template-columns:1fr;max-width:320px}
+
+      .footer-grid{grid-template-columns:1fr;gap:30px}
+
+      .nav-links{display:none;position:absolute;top:62px;left:0;width:100%;
+        background:#fff;flex-direction:column;padding:20px;gap:16px;
+        border-bottom:1px solid #eee;box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+      .nav-links.show{display:flex}
+      .nav-mobile{display:block}
+
+      .projects-grid{grid-template-columns:1fr}
+
+      .cta-banner h2{font-size:22px}
+    }
+
+    @media(max-width:768px){
+      .hero-avatar{width:80px;height:80px}
+      .pricing-grid{grid-template-columns:1fr;max-width:380px;margin:0 auto}
+      .sticky-cta{display:block}
+      .back-to-top{bottom:80px}
+      .client-logos{grid-template-columns:repeat(2,1fr);gap:16px}
+    }
+
+    @media(max-width:480px){
+      .hero h1{font-size:26px}
+      .process-grid{grid-template-columns:1fr}
+      .stats-bar{gap:20px}
+      .stats-bar .num{font-size:24px}
+    }
+  
+    .hero-avatar{width:100px;height:100px;border-radius:50%;background:#444;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#999;overflow:hidden;border:2px solid rgba(200,160,99,0.4)}
+    .hero-avatar img{width:100%;height:100%;object-fit:cover}
+    #clients{background:#f5f5f5;padding:60px 20px}
+    .client-logos{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:700px;margin:0 auto}
+    .client-logo{width:100%;height:60px;background:#e0e0e0;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#888;text-align:center;line-height:1.5;transition:all 0.25s}
+    .client-logo:hover{background:#d5d5d5;color:#666}
+    #pricing{background:#f5f5f5}
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+    .pricing-card{background:#fff;border:1px solid #eaeaea;border-radius:2px;padding:40px 28px;text-align:center;transition:all 0.3s;position:relative;display:flex;flex-direction:column}
+    .pricing-card.featured{border-color:#c8a063;box-shadow:0 4px 20px rgba(200,160,99,0.15)}.pricing-card.featured::before{content:"推荐";position:absolute;top:12px;right:16px;font-size:11px;color:#c8a063;border:1px solid #c8a063;padding:2px 10px;border-radius:2px}.pricing-card.featured{border-color:#c8a063;box-shadow:0 4px 20px rgba(200,160,99,0.15)}.pricing-card.featured::before{content:\"推荐\";position:absolute;top:12px;right:16px;font-size:11px;color:#c8a063;border:1px solid #c8a063;padding:2px 10px;border-radius:2px}.pricing-card:hover{box-shadow:0 12px 36px rgba(0,0,0,0.08);transform:translateY(-3px)}
+    
+    
+    .pricing-card h4{font-size:18px;color:#1a1a1a;margin-bottom:14px}
+    .pricing-card .price{font-size:32px;font-weight:700;color:#c8a063;margin-bottom:6px}
+    .pricing-card .price-unit{font-size:14px;color:#999}
+    .pricing-card ul{margin:24px 0;text-align:left;flex:1}
+    .pricing-card ul li{padding:7px 0;font-size:14px;color:#666;border-bottom:1px solid #f5f5f5}
+    .pricing-card ul li::before{content:"✓ ";color:#c8a063;font-weight:700}
+    .pricing-note{text-align:center;font-size:13px;color:#999;margin-top:30px}
+    #faq{background:#fff}
+    .faq-list{max-width:760px;margin:0 auto}
+    .faq-item{border-bottom:1px solid #eaeaea;padding:22px 0}
+    .faq-q{font-size:16px;font-weight:600;color:#1a1a1a;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+    .faq-q::after{content:"+";font-size:22px;color:#c8a063;transition:transform 0.3s}
+    .faq-item.open .faq-q::after{content:"−";color:#999}
+    .faq-a{font-size:14px;color:#777;line-height:1.9;padding-top:14px;display:none}
+    .faq-item.open .faq-a{display:block}
+    .sticky-cta{display:none;position:fixed;bottom:0;left:0;width:100%;z-index:999;background:#fff;padding:12px 20px;border-top:1px solid #eee;text-align:center}
+    .sticky-cta .btn{width:100%;max-width:340px}
+  </style>
+</head>
+<body>
+
+  <!-- ===== 导航 ===== -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="nav-logo">深化设计工作室</a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">关于</a>
+        <a href="#portfolio">作品</a>
+        <a href="#pricing">报价</a>
+        <a href="#faq">FAQ</a>
+        <a href="#skills">技能</a>
+        <a href="#portfolio">作品</a>
+        <a href="#testimonials">评价</a>
+        <a href="#contact">联系</a>
+      </div>
+      <button class="nav-mobile" onclick="toggleMenu()" aria-label="菜单">☰</button>
+    </div>
+  </nav>
+
+  <!-- ===== 英雄区 ===== -->
+  <header class="hero">
+    <div class="hero-avatar"><img src="images/avatar.jpg" alt="张伟峰"></div>
+    <h1>张伟峰</h1>
+    <p class="role">室内装饰施工图深化设计师</p>
+    <p class="location">📍 北京 · 可接全国项目</p>
+    <div class="hero-line"></div>
+    <p class="hero-desc">
+      7 年施工图深化经验<br>
+      专注酒店与办公空间<br>
+      从方案理解到节点大样，从机电综合到落地交付<br>
+      用图纸说话。
+    </p>
+    <a href="#contact" class="btn btn-primary">📋 立即咨询项目</a>
+    <a href="#portfolio" class="btn btn-outline">查看作品</a>
+  </header>
+
+  <!-- ===== 数据条 ===== -->
+  <div class="stats-bar">
+    <div class="stat" style="border:none">      <div class="num"><span>7</span>+</div>
+      <div class="label">施工图经验</div>
+    </div>
+    <div class="stat">
+      <div class="num"><span>50</span>+</div>
+      <div class="label">完成项目</div>
+    </div>
+    <div class="stat">
+      <div class="num"><span>20</span>+</div>
+      <div class="label">合作客户</div>
+    </div>
+    <div class="stat">
+      <div class="num"><span>100</span>%</div>
+      <div class="label">图纸过审率</div>
+    </div>
+  </div>
+
+  <!-- ===== 关于我 ===== -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title">关于我</h2>
+      <div class="section-line"></div>
+      <p class="section-subtitle">专业背景与从业经历</p>
+      <div class="about-grid">
+        
+        <div class="about-text">
+          <p class="about-label">经验</p><p>自 2019 年进入室内装饰行业，至今已有 <span class="highlight">7 年施工图深化经验</span>。先后参与多个大型酒店与办公空间项目，熟悉国家制图标准及施工工艺规范。
+          </p>
+          <p class="about-label">专长</p><p>擅长从方案设计到施工落地的全流程把控——不仅仅是画图，更关注图纸能否真正指导施工。对 <span class="highlight">节点大样、机电综合点位、天花综合图</span> 等关键环节有深入理解，能有效协调各专业之间的图纸冲突。
+          </p>
+          <p class="about-label">服务</p><p>常驻<span class="highlight">北京</span>，已服务过全国多个城市的项目。无论项目在哪，都能保持高效的远程协作与图纸交付。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- ===== 合作项目方 ===== -->
+  <section id="projects-partners">
+    <div class="container">
+      <h2 class="section-title">合作项目方</h2>
+      <div class="section-line"></div>
+      <p class="section-subtitle">曾服务过的部分客户与项目方</p>
+      <div class="client-logos">
+        <div class="client-logo">希尔顿酒店</div>
+        <div class="client-logo">京禧·1981</div>
+        <div class="client-logo">国家合成生物创新中心</div>
+        <div class="client-logo">秀儿四九城</div>
+        <div class="client-logo">小米智能工厂</div>
+        <div class="client-logo">大家保险办公项目</div>
+        <div class="client-logo">青年星厨</div>
+        <div class="client-logo">国家政协委员书院</div>
+      </div>
+    </div>
+  </section>
+<!-- ===== 工作流程 ===== -->
+  <section id="process" class="section">
+    <div class="container">
+      <h2 class="section-title">工作流程</h2>
+      <div class="section-line"></div>
+      <p class="section-subtitle">从沟通到交付，每一步都清楚透明</p>
+      <div class="process-grid">
+        <div class="process-step">
+          <div class="step-num">1</div>
+          <h4>需求沟通</h4>
+          <p>了解项目类型、面积、风格要求、交付标准与时间节点，确认报价范围</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">2</div>
+          <h4>方案理解</h4>
+          <p>根据方案设计图纸或效果图，梳理平面系统、立面系统及关键节点</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">3</div>
+          <h4>深化制图</h4>
+          <p>绘制全套施工图，含平面、立面、节点大样、机电综合，按阶段提交审阅</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">4</div>
+          <h4>交付配合</h4>
+          <p>图纸交付后提供施工配合答疑，必要时远程或现场解决图纸疑问</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 技能标签 ===== -->
+  <section id="skills" class="section">
+    <div class="container">
+      <h2 class="section-title">专业技能</h2>
+      <div class="section-line"></div>
+      <p class="section-subtitle">核心能力与擅长领域</p>
+      <div class="skills-grid">
+        <span class="skill-tag">酒店施工图深化</span>
+        <span class="skill-tag">办公空间深化设计</span>
+        <span class="skill-tag">节点大样绘制</span>
+        <span class="skill-tag">机电综合点位</span>
+        <span class="skill-tag">天花综合图</span>
+        <span class="skill-tag">立面深化设计</span>
+        <span class="skill-tag">材料选型与标注</span>
+        <span class="skill-tag">AutoCAD 制图</span>
+        <span class="skill-tag">SketchUp</span>
+        <span class="skill-tag">图纸审核校对</span>
+        <span class="skill-tag">施工现场配合</span>
+        <span class="skill-tag">远程协作交付</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 作品展示 ===== -->
+  <section id="portfolio" class="section">
+    <div class="container">
+      <h2 class="section-title">作品展示</h2>
+      <div class="section-line"></div>
+      <p class="section-subtitle">点击图片查看大图 · 按分类筛选</p>
+
+      <div class="portfolio-filters">
+        <button class="filter-btn active" onclick="filterProjects('all',this)">全部项目</button>
+        <button class="filter-btn" onclick="filterProjects('hotel',this)">酒店</button>
+        <button class="filter-btn" onclick="filterProjects('office',this)">办公空间</button>
+        <button class="filter-btn" onclick="filterProjects('detail',this)">节点大样</button>
+        <button class="filter-btn" onclick="filterProjects('mep',this)">机电综合</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+
+        <!-- 项目 1 -->
+        <div class="project-card" data-cat="hotel" onclick="openLightbox(this,'某五星级酒店 — 客房层施工图')">
+          <div class="project-img">
+            <span class="zoom-hint">🔍 点击放大</span>
+            <img src="images/work-1.jpg" alt="作品 1" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="project-info">
+            <h3>某五星级酒店 — 客房层施工图</h3>
+            <span class="cat">酒店</span>
+            <p class="desc">负责整层客房平面布置、天花综合、立面深化及节点大样，协调机电点位与装饰面层关系。</p>
+          </div>
+        </div>
+
+        <!-- 项目 2 -->
+        <div class="project-card" data-cat="hotel" onclick="openLightbox(this,'某精品酒店 — 大堂及公区深化')">
+          <div class="project-img">
+            <span class="zoom-hint">🔍 点击放大</span>
+            <img src="images/work-2.jpg" alt="作品 2" style="width:100%;height:100%;object-fit:cover"><br>替换为 JPG/PNG 图片
+          </div>
+          <div class="project-info">
+            <h3>某精品酒店 — 大堂及公区深化</h3>
+            <span class="cat">酒店</span>
+            <p class="desc">大堂、电梯厅、走廊等公区施工图深化，重点处理石材干挂节点与灯光槽细部构造。</p>
+          </div>
+        </div>
+
+        <!-- 项目 3 -->
+        <div class="project-card" data-cat="office" onclick="openLightbox(this,'某科技公司 — 总部办公空间')">
+          <div class="project-img">
+            <span class="zoom-hint">🔍 点击放大</span>
+            <img src="images/work-3.jpg" alt="作品 3" style="width:100%;height:100%;object-fit:cover"><br>替换为 JPG/PNG 图片
+          </div>
+          <div class="project-info">
+            <h3>某科技公司 — 总部办公空间</h3>
+            <span class="cat">办公空间</span>
+            <p class="desc">开放办公区、独立办公室、会议室全套施工图，含定制家具图纸及强弱电点位综合。</p>
+          </div>
+        </div>
+
+        <!-- 项目 4 -->
+        <div class="project-card" data-cat="office" onclick="openLightbox(this,'某金融企业 — 标准层办公深化')">
+          <div class="project-img">
+            <span class="zoom-hint">🔍 点击放大</span>
+            <img src="images/work-4.jpg" alt="作品 4" style="width:100%;height:100%;object-fit:cover"><br>替换为 JPG/PNG 图片
+          </div>
+          <div class="project-info">
+            <h3>某金融企业 — 标准层办公深化</h3>
+            <span class="cat">办公空间</span>
+            <p class="desc">高层写字楼标准层施工图，含天花综合图、立面系统图及典型节点大样。</p>
+          </div>
+        </div>
+
+        <!-- 项目 5 -->
+        <div class="project-card" data-cat="mep" onclick="openLightbox(this,'某商业综合体 — 机电综合点位图')">
+          <div class="project-img">
+            <span class="zoom-hint">🔍 点击放大</span>
+            <img src="images/work-6.jpg" alt="作品 6" style="width:100%;height:100%;object-fit:cover"><br>替换为 JPG/PNG 图片
+          </div>
+          <div class="project-info">
+            <h3>某商业综合体 — 机电综合点位图</h3>
+            <span class="cat">机电综合</span>
+            <p class="desc">协调暖通、给排水、电气与装饰专业的综合点位，确保天花设备排布合理。</p>
+          </div>
+        </div>
+
+        <!-- 项目 7 -->
+        <div class="project-card" data-cat="hotel" onclick="openLightbox(this,'某度假酒店 — 别墅套房施工图')">
+          <div class="project-img">
+            <span class="zoom-hint">🔍 点击放大</span>
+            <img src="images/work-8.jpg" alt="作品 8" style="width:100%;height:100%;object-fit:cover"><br>替换为 JPG/PNG 图片
+          </div>
+          <div class="project-info">
+            <h3>某度假酒店 — 别墅套房施工图</h3>
+            <span class="cat">酒店</span>
+            <p class="desc">独立别墅套房全套施工图深化，含坡屋顶节点、木饰面收口及户外露台构造。</p>
+          </div>
+        </div><div class="project-card" data-cat="detail" onclick="openLightbox(this,'某高端餐饮 — 客房节点大样')">
+          <div class="project-img">
+            <span class="zoom-hint">🔍 点击放大</span>
+            <img src="images/work-7.jpg" alt="作品 7" style="width:100%;height:100%;object-fit:cover"><br>替换为 JPG/PNG 图片
+          </div>
+          <div class="project-info">
+            <h3>某高端餐饮 — 客房节点大样</h3>
+            <span class="cat">节点大样</span>
+            <p class="desc">高端餐饮空间客房施工图深化，含坡屋顶节点、木饰面收口及细部构造。</p>
+          </div>
+        </div>
+
+        <!-- 项目 8 -->
+        <div class="project-card" data-cat="detail" onclick="openLightbox(this,'某餐饮空间 — 卫生间节点大样')">
+          <div class="project-img">
+            <span class="zoom-hint">🔍 点击放大</span>
+            <img src="images/work-5.jpg" alt="作品 5" style="width:100%;height:100%;object-fit:cover"><br>替换为 JPG/PNG 图片
+          </div>
+          <div class="project-info">
+            <h3>某餐饮空间 — 卫生间节点大样</h3>
+            <span class="cat">节点大样</span>
+            <p class="desc">精选墙面干挂、天花跌级、灯槽节点等典型大样，标注清晰、尺寸完整。</p>
+          </div>
+        </div>
+
+        <!-- 项目 6 -->
+        
+
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- ===== 服务报价 ===== -->
+  <section id="pricing" class="section">
+    <div class="container">
+      <h2 class="section-title">服务报价</h2>
+      <div class="section-line"></div>
+      <p class="section-subtitle">透明报价，根据项目实际情况调整</p>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h4>单空间深化</h4>
+          <div class="price">面议</div>
+          <div class="price-unit">/ 套</div>
+          <ul>
+            <li>单个功能空间（如客房、办公室）</li>
+            <li>平面 + 立面 + 基础节点</li>
+            <li>1-2 轮修改</li>
+            <li>CAD 电子文件交付</li>
+          </ul>
+          <a href="#contact" class="btn btn-pricing" style="width:100%">咨询</a>
+        </div>
+        <div class="pricing-card featured">
+          <h4>整层深化</h4>
+          <div <div class="price">面议</div>
+          <div class="price-unit">/ 层</div>
+          <ul>
+            <li>整层全空间施工图</li>
+            <li>含机电综合点位图</li>
+            <li>含全套节点大样</li>
+            <li>3 轮修改 + 施工答疑</li>
+            <li>CAD + PDF 交付</li>
+          </ul>
+          <a href="#contact" class="btn btn-pricing" style="width:100%">咨询</a>
+        </div>
+        <div class="pricing-card">
+          <h4>全套项目深化</h4>
+          <div class="price">面议</div>
+          <div class="price-unit">/ 项目</div>
+          <ul>
+            <li>全项目施工图深化</li>
+            <li>机电综合 + 节点大样全覆盖</li>
+            <li>多轮修改 + 全程配合</li>
+            <li>可驻场配合（另议）</li>
+            <li>全套图纸交付 + 答疑</li>
+          </ul>
+          <a href="#contact" class="btn btn-pricing" style="width:100%">咨询</a>
+        </div>
+      </div>
+      <p class="pricing-note">* 以上为参考价格区间，实际报价根据项目面积、复杂度和交付标准确定。面议，不收取咨询费。</p>
+    </div>
+  </section>
+<!-- ===== 客户评价 ===== -->
+  <section id="testimonials" class="section">
+    <div class="container">
+      <h2 class="section-title">客户评价</h2>
+      <div class="section-line"></div>
+      <p class="section-subtitle">来自合作方的一些反馈</p>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p class="quote">"图纸质量很高，节点大样画得很细，现场师傅一看就懂，省了我们很多沟通成本。"</p>
+          <p class="author">—— <strong>某酒店集团项目方</strong> · 酒店项目</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="quote">"机电综合这块非常专业，跟我们的暖通和电气配合很顺畅，没有出现点位打架的情况。"</p>
+          <p class="author">—— <strong>某科技园区业主方</strong> · 办公项目</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="quote">"远程协作效率很高，交图准时，修改响应也快。已经合作了三个项目，很靠谱。"</p>
+          <p class="author">—— <strong>某设计公司合伙人</strong> · 长期合作</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- ===== 常见问题 ===== -->
+  <section id="faq" class="section">
+    <div class="container">
+      <h2 class="section-title">常见问题</h2>
+      <div class="section-line"></div>
+      <p class="section-subtitle">你可能关心的一些事</p>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">施工图深化一般需要多长时间？</div>
+          <div class="faq-a">根据项目面积和复杂度不同，单项空间（如一间客房）约 3-5 天，整层约 7-15 天，全套项目按阶段分批交付。具体时间在沟通需求后给出明确排期。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">我只有效果图/方案图，能做深化吗？</div>
+          <div class="faq-a">当然可以。大部分项目都是从效果图或方案图开始深化的。你提供方案图或效果图，我来梳理空间尺寸、工艺做法和节点构造，绘制可直接施工的图纸。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">我在外地，远程合作怎么保证图纸质量？</div>
+          <div class="faq-a">远程合作是我的常规工作方式。通过微信/邮件沟通需求 → 分阶段提交图纸审阅 → 根据反馈修改。关键节点可以通过视频会议讨论。已服务过多个异地项目，流程成熟。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">图纸修改怎么算？需要额外收费吗？</div>
+          <div class="faq-a">每份报价包含约定的修改轮次（通常 2-3 轮）。超出范围或甲方方案重大变更导致的修改，会根据工作量另行协商费用，但一定提前沟通，不会突然加价。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">接受什么样的付款方式？</div>
+          <div class="faq-a">通常在确认合作后支付 30-50% 定金启动项目，阶段性交付时付进度款，最终交付完成后结清尾款。具体比例可在沟通时协商。</div>
+        </div>
+        
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- ===== CTA 横幅 ===== -->
+  <div class="cta-banner">
+    <h2>有项目需要深化？</h2>
+    <p>酒店、办公、商业空间 — 从方案到施工图，一站式交付</p>
+    <a href="#contact" class="btn btn-primary">📋 立即咨询</a>
+    <a href="#portfolio" class="btn btn-outline">查看更多作品</a>
+  </div>
+
+  <!-- ===== 联系方式 ===== -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2 class="section-title">联系我</h2>
+      <div class="section-line"></div>
+      <p class="section-subtitle">有项目需求？随时沟通，面议报价</p>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="icon">📱</div>
+          <div class="label">微信</div>
+          <div class="value">zwf_022</div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">📞</div>
+          <div class="label">手机</div>
+          <div class="value">13753150947</div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">📧</div>
+          <div class="label">邮箱</div>
+          <div class="value">13753150947@163.com</div>
+        </div>
+      </div>
+
+      <!-- 微信二维码 -->
+      <div class="qr-section">
+        <div class="qr-box">
+          <img src="images/qr-wechat.png" alt="微信二维码">
+        </div>
+        <p class="qr-hint">📱 扫码添加微信</p>
+        <p class="qr-hint" style="font-size:11px;color:#bbb;margin-top:4px;">二维码链接需在部署网站后替换为你的实际网址</p>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- ===== 固定咨询按钮（手机端） ===== -->
+  <div class="sticky-cta">
+    <a href="#contact" class="btn btn-primary">📋 咨询项目报价</a>
+  </div>
+<!-- ===== 页脚 ===== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>深化设计工作室</h4>
+        <p>室内装饰施工图深化</p>
+        <p>酒店 · 办公 · 商业空间</p>
+        <p>北京 · 全国可接</p>
+      </div>
+      <div class="footer-col">
+        <h4>快速导航</h4>
+        <a href="#about">关于</a>
+        <a href="#portfolio">作品</a>
+        <a href="#pricing">报价</a>
+        <a href="#faq">FAQ</a>
+        <a href="#portfolio">作品展示</a>
+        <a href="#contact">联系方式</a>
+      </div>
+      <div class="footer-col">
+        <h4>服务范围</h4>
+        <p>施工图深化设计</p>
+        <p>节点大样绘制</p>
+        <p>机电综合排布</p>
+        <p>远程协作交付</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 张伟峰 · 施工图深化设计作品集 · 北京
+    </div>
+  </footer>
+
+  <!-- ===== 图片灯箱 ===== -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="close" onclick="closeLightbox()">&times;</button>
+    <iframe src="" id="lightboxFrame" style="width:93vw;height:88vh;border:none;display:none"></iframe>
+    <img src="" alt="" id="lightboxImg">
+    <p class="caption" id="lightboxCaption"></p>
+  </div>
+
+  <!-- ===== 回到顶部 ===== -->
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script>
+    /* 作品分类筛选 */
+    function filterProjects(cat,btn){
+      document.querySelectorAll('#projectsGrid .project-card').forEach(function(card){
+        card.style.display=(cat==='all'||card.dataset.cat===cat)?'':'none';
+      });
+      document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+    }
+
+    /* 移动端菜单 */
+    function toggleMenu(){
+      document.getElementById('navLinks').classList.toggle('show');
+    }
+
+    /* 点击导航链接自动关闭移动菜单 */
+    document.querySelectorAll('#navLinks a').forEach(function(link){
+      link.addEventListener('click',function(){
+        document.getElementById('navLinks').classList.remove('show');
+      });
+    });
+
+    /* 回到顶部按钮 */
+    window.addEventListener('scroll',function(){
+      document.getElementById('backToTop').classList.toggle('show',window.scrollY>400);
+    });
+
+    /* 图片灯箱 */
+    function openLightbox(card,caption){
+      var img=card.querySelector('.project-img img');
+      var lightbox=document.getElementById('lightbox');
+      var lightboxImg=document.getElementById('lightboxImg');
+      var lightboxCaption=document.getElementById('lightboxCaption');
+
+      if(img){
+        lightboxImg.src=img.src;
+        lightboxImg.style.display='';
+      } else {
+        /* 占位图 — 显示灰色背景 */
+        lightboxImg.src='';
+        lightboxImg.alt='图片尚未上传';
+      }
+      lightboxCaption.textContent=caption;
+      lightbox.classList.add('show');
+      document.body.style.overflow='hidden';
+    }
+
+    function closeLightbox(){
+      document.getElementById('lightbox').classList.remove('show');
+      document.body.style.overflow='';
+    }
+
+    /* ESC 关闭灯箱 */
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape') closeLightbox();
+    });
+
+    /* FAQ 折叠 */
+    function toggleFaq(el){el.parentElement.classList.toggle('open');}
+  </script>
+
+</body>
+</html>
