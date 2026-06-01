@@ -1,2 +1,9 @@
 # Keep images under 100MB
 *.pdf
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
