@@ -728,12 +728,15 @@
       </div>
 
       <!-- 微信二维码 -->
-      <div class="qr-section">
+      <div class="qr-section" style="display:flex;gap:30px;justify-content:center;flex-wrap:wrap">
         <div class="qr-box">
           <img src="images/qr-wechat.png" alt="微信二维码">
+          <p class="qr-hint">📱 扫码添加微信</p>
         </div>
-        <p class="qr-hint">📱 扫码添加微信</p>
-        <p class="qr-hint" style="font-size:11px;color:#bbb;margin-top:4px;">二维码链接需在部署网站后替换为你的实际网址</p>
+        <div class="qr-box">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://luoluo0310.github.io" alt="网站二维码">
+          <p class="qr-hint">🔗 扫码打开网站</p>
+        </div>
       </div>
     </div>
   </section>
